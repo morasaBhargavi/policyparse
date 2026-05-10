@@ -1,0 +1,38 @@
+# Build
+target/
+*.class
+*.jar
+*.war
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.project
+.classpath
+.settings/
+nbproject/
+.factorypath
+.apt_generated/
+
+# Maven
+.mvn/wrapper/maven-wrapper.jar
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Runtime
+storage/
+logs/
+*.log
+
+# Secrets / local overrides
+.env
+application-local.yml
+src/main/resources/application-local.yml
+
+# H2
+*.db
+*.mv.db
+*.trace.db

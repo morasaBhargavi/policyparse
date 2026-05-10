@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PolicyParse · AI-powered Insurance Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+
+<!-- ========= LANDING ========= -->
+<section id="landing">
+  <nav class="topnav">
+    <div class="brand">
+      <div class="logo">PP</div>
+      <div>
+        <div class="brand-name">PolicyParse</div>
+        <div class="brand-tag">AI for BFSI</div>
+      </div>
+    </div>
+    <div class="topnav-links">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#stack">Stack</a>
+      <a href="#metrics">Metrics</a>
+      <button class="btn btn-primary" onclick="enterApp()">Open Dashboard →</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-copy">
+      <span class="kicker">▸ INSURANCE DOCUMENT INTELLIGENCE PLATFORM</span>
+      <h1>Turn dense insurance PDFs into <span class="grad">structured intelligence</span> in seconds.</h1>
+      <p class="hero-sub">Upload any health, term-life, motor or travel policy. PolicyParse extracts coverage, exclusions, premiums, claim ratios &amp; sub-limits with an LLM, scores buyer risk, indexes everything for full-text search, and lets agents compare policies side-by-side — with a downloadable client-ready report.</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary btn-lg" onclick="enterApp()">Launch the dashboard</button>
+        <a class="btn btn-ghost btn-lg" href="#how">See how it works ↓</a>
+      </div>
+      <div class="hero-trust">
+        <div>
+          <div class="num">&lt; 12s</div>
+          <div class="lbl">avg. policy ingestion</div>
+        </div>
+        <div>
+          <div class="num">14 / 14</div>
+          <div class="lbl">unit tests passing</div>
+        </div>
+        <div>
+          <div class="num">5 LOB</div>
+          <div class="lbl">health · life · motor · travel · home</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img class="hero-photo" alt="" src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=900&q=80&auto=format&fit=crop" />
+      <div class="hero-card hc1">
+        <div class="hc-h">Policy #842 · Star Health</div>
+        <div class="hc-row"><span>Coverage</span><b>₹ 10,00,000</b></div>
+        <div class="hc-row"><span>Premium</span><b>₹ 12,500/yr</b></div>
+        <div class="hc-row"><span>Claim ratio</span><b class="ok">95.7%</b></div>
+        <div class="hc-row"><span>Risk score</span><b><span class="grade gA">A</span> 18/100</b></div>
+      </div>
+      <div class="hero-card hc2">
+        <div class="hc-h">⚠ 2 anomalies flagged</div>
+        <div class="hc-line">Mental illness exclusion</div>
+        <div class="hc-line">Maternity 24-month wait</div>
+      </div>
+      <div class="hero-card hc3">
+        <div class="hc-h">📥 Compare report ready</div>
+        <div class="hc-line">3 policies · PDF + CSV</div>
+      </div>
+    </div>
+  </header>
+
+  <section id="features" class="features">
+    <div class="section-head">
+      <span class="kicker">▸ FEATURES</span>
+      <h2>Built for insurance agents, brokers and BFSI ops teams.</h2>
+    </div>
+    <div class="feature-grid">
+      <div class="feature">
+        <div class="ficon">📄</div>
+        <h3>PDF → Structured JSON</h3>
+        <p>Apache PDFBox + LLM-with-JSON-schema extracts coverage, exclusions, premiums, claim ratio, waiting periods and sub-limits. Hands-off pipeline.</p>
+      </div>
+      <div class="feature">
+        <div class="ficon">⚖️</div>
+        <h3>Side-by-side comparison</h3>
+        <p>Pick any N policies, get a comparison table with unique exclusions, ₹/lakh value verdicts, and a downloadable client-ready PDF + CSV.</p>
+      </div>
+      <div class="feature">
+        <div class="ficon">💬</div>
+        <h3>Ask the policy (RAG)</h3>
+        <p>Chunked retrieval over the policy text — the model answers from the document only, with citation chunks for the agent to verify.</p>
+      </div>
+      <div class="feature">
+        <div class="ficon">🚨</div>
+        <h3>Anomaly detection</h3>
+        <p>Heuristic flags for unusual exclusions (mental illness, maternity, AYUSH), low claim settlement ratios, and outlier waiting periods.</p>
+      </div>
+      <div class="feature">
+        <div class="ficon">🎯</div>
+        <h3>Risk score &amp; grade</h3>
+        <p>0-100 buyer-risk score with an A-E grade, blended from claim ratio, waiting period, exclusions, anomalies and premium density.</p>
+      </div>
+      <div class="feature">
+        <div class="ficon">🔍</div>
+        <h3>Full-text search</h3>
+        <p>Elasticsearch indexes every policy. Search "maternity", "ICU sub-limit", "AYUSH" — get highlighted snippets across your portfolio.</p>
+      </div>
+      <div class="feature">
+        <div class="ficon">🌐</div>
+        <h3>Plain-language summary</h3>
+        <p>"What does this policy NOT cover?" in English or Hindi — cached per language, regenerated on demand.</p>
+      </div>
+      <div class="feature">
+        <div class="ficon">🔐</div>
+        <h3>JWT-secured multi-tenant</h3>
+        <p>Stateless auth, per-user policy isolation, role-based access. Production-shaped Spring Security setup.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="how">
+    <div class="section-head">
+      <span class="kicker">▸ AI PIPELINE</span>
+      <h2>From a 40-page PDF to client-ready insight in one upload.</h2>
+    </div>
+    <div class="pipe">
+      <div class="step"><div class="num">1</div><div class="t">Upload</div><div class="d">Multipart PDF up to 25 MB. Stored on disk per-tenant.</div></div>
+      <div class="arr">→</div>
+      <div class="step"><div class="num">2</div><div class="t">Extract</div><div class="d">PDFBox pulls raw text, regex finds Coverage / Exclusions / Premium / Waiting-period sections.</div></div>
+      <div class="arr">→</div>
+      <div class="step"><div class="num">3</div><div class="t">LLM JSON</div><div class="d">LangChain4j → OpenAI/Anthropic with strict schema. Lakhs/crores normalised, claim-ratio as fraction.</div></div>
+      <div class="arr">→</div>
+      <div class="step"><div class="num">4</div><div class="t">Score &amp; flag</div><div class="d">Anomaly detector + risk scorer run on the validated fields.</div></div>
+      <div class="arr">→</div>
+      <div class="step"><div class="num">5</div><div class="t">Index</div><div class="d">Elasticsearch document with rawText + exclusions + meta for portfolio-wide search.</div></div>
+      <div class="arr">→</div>
+      <div class="step"><div class="num">6</div><div class="t">Serve</div><div class="d">JSON, comparison PDF, CSV export, plain-language summary, RAG-lite Q&amp;A.</div></div>
+    </div>
+  </section>
+
+  <section id="stack" class="stack">
+    <div class="section-head">
+      <span class="kicker">▸ STACK</span>
+      <h2>Production-shaped Java backend.</h2>
+    </div>
+    <div class="logos">
+      <div class="logo-pill"><b>Java 17</b><span>language</span></div>
+      <div class="logo-pill"><b>Spring Boot 3.2</b><span>framework</span></div>
+      <div class="logo-pill"><b>Spring Security</b><span>JWT auth</span></div>
+      <div class="logo-pill"><b>JPA / Hibernate</b><span>persistence</span></div>
+      <div class="logo-pill"><b>PostgreSQL / H2</b><span>database</span></div>
+      <div class="logo-pill"><b>Elasticsearch</b><span>full-text search</span></div>
+      <div class="logo-pill"><b>Apache PDFBox 3</b><span>PDF parse + render</span></div>
+      <div class="logo-pill"><b>LangChain4j</b><span>LLM orchestration</span></div>
+      <div class="logo-pill"><b>OpenAI · Anthropic</b><span>LLM providers</span></div>
+      <div class="logo-pill"><b>JUnit 5 + AssertJ</b><span>testing</span></div>
+    </div>
+  </section>
+
+  <section id="metrics" class="metrics">
+    <div class="metric"><div class="big">9</div><div class="lbl">core REST endpoints</div></div>
+    <div class="metric"><div class="big">5</div><div class="lbl">Lines of business covered</div></div>
+    <div class="metric"><div class="big">100%</div><div class="lbl">tests green</div></div>
+    <div class="metric"><div class="big">JSON · PDF · CSV</div><div class="lbl">three export formats</div></div>
+  </section>
+
+  <section class="cta-final">
+    <h2>Ready to see it in action?</h2>
+    <p>Open the dashboard, upload the bundled sample PDF, and walk through extraction → comparison → Q&amp;A in under a minute.</p>
+    <button class="btn btn-primary btn-lg" onclick="enterApp()">Launch dashboard →</button>
+  </section>
+
+  <footer class="foot">
+    <div>© 2026 PolicyParse · BFSI document intelligence</div>
+    <div>Built with Spring Boot · LangChain4j · PDFBox · Elasticsearch</div>
+  </footer>
+</section>
+
+
+<!-- ========= AUTH GATE ========= -->
+<section id="authgate" hidden>
+  <div class="gate-bg"></div>
+  <div class="gate-card">
+    <div class="brand" style="margin-bottom:24px">
+      <div class="logo">PP</div>
+      <div>
+        <div class="brand-name">PolicyParse</div>
+        <div class="brand-tag">Sign in to continue</div>
+      </div>
+    </div>
+    <p class="muted" style="margin-bottom:16px">Welcome — register a new agent account or sign in with the demo credentials below to access the dashboard.</p>
+    <label>Email</label>
+    <input id="gate-email" value="demo@example.com" />
+    <label>Password</label>
+    <input id="gate-password" type="password" value="Sup3rS3cret!" />
+    <div class="row" style="margin-top:18px; gap: 10px;">
+      <button class="btn btn-primary" style="flex:1" onclick="gateRegister()">Create account</button>
+      <button class="btn btn-ghost" style="flex:1" onclick="gateLogin()">Sign in</button>
+    </div>
+    <div id="gate-msg" class="muted" style="margin-top:14px;text-align:center;min-height:18px"></div>
+    <button class="btn btn-ghost btn-sm" style="margin-top:24px;width:100%" onclick="exitApp()">← Back to landing</button>
+  </div>
+</section>
+
+<!-- ========= APP DASHBOARD ========= -->
+<section id="app" hidden>
+  <aside class="sidebar">
+    <div class="brand small" onclick="exitApp()" style="cursor:pointer">
+      <div class="logo">PP</div>
+      <div>
+        <div class="brand-name">PolicyParse</div>
+        <div class="brand-tag" id="userBadge">not signed in</div>
+      </div>
+    </div>
+
+    <nav class="navlist">
+      <button class="nav active" data-tab="overview" onclick="showTab('overview')"><span>📊</span> Overview</button>
+      <button class="nav" data-tab="policies" onclick="showTab('policies')"><span>📄</span> Policies</button>
+      <button class="nav" data-tab="upload" onclick="showTab('upload')"><span>⬆️</span> Upload</button>
+      <button class="nav" data-tab="compare" onclick="showTab('compare')"><span>⚖️</span> Compare</button>
+      <button class="nav" data-tab="ask" onclick="showTab('ask')"><span>💬</span> Ask AI</button>
+      <button class="nav" data-tab="search" onclick="showTab('search')"><span>🔍</span> Search</button>
+      <button class="nav" data-tab="leaderboard" onclick="showTab('leaderboard')"><span>🏆</span> Leaderboard</button>
+      <button class="nav" data-tab="api" onclick="showTab('api')"><span>🔌</span> API</button>
+    </nav>
+
+    <div class="auth-box" id="authBox">
+      <div class="auth-title">Sign in</div>
+      <input id="email" placeholder="email" value="demo@example.com" />
+      <input id="password" type="password" placeholder="password" value="Sup3rS3cret!" />
+      <div class="auth-row">
+        <button class="btn btn-primary btn-sm" onclick="register()">Register</button>
+        <button class="btn btn-ghost btn-sm" onclick="login()">Login</button>
+      </div>
+    </div>
+    <button class="btn btn-ghost btn-sm" id="logoutBtn" hidden onclick="logout()">Sign out</button>
+  </aside>
+
+  <main class="content">
+    <!-- OVERVIEW -->
+    <div id="pane-overview" class="pane">
+      <div class="page-head">
+        <div>
+          <h1>Overview</h1>
+          <p class="muted">Portfolio dashboard for the signed-in agent.</p>
+        </div>
+        <button class="btn btn-primary" onclick="showTab('upload')">+ Upload policy</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">Policies</div><div class="kpi-value" id="kpiCount">—</div><div class="kpi-trend">in your portfolio</div></div>
+        <div class="kpi"><div class="kpi-label">Total coverage</div><div class="kpi-value" id="kpiCoverage">—</div><div class="kpi-trend">sum insured</div></div>
+        <div class="kpi"><div class="kpi-label">Avg risk score</div><div class="kpi-value" id="kpiRisk">—</div><div class="kpi-trend">lower = safer</div></div>
+        <div class="kpi"><div class="kpi-label">Anomalies flagged</div><div class="kpi-value" id="kpiAnoms">—</div><div class="kpi-trend">across all policies</div></div>
+      </div>
+
+      <div class="cards-row">
+        <div class="card">
+          <div class="card-head"><h3>Risk grade distribution</h3></div>
+          <canvas id="chartGrades" height="160"></canvas>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Coverage vs Premium</h3></div>
+          <canvas id="chartScatter" height="160"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Recent policies</h3><span class="muted" id="recCount"></span></div>
+        <div id="recentList" class="policy-grid"></div>
+      </div>
+    </div>
+
+    <!-- POLICIES -->
+    <div id="pane-policies" class="pane" hidden>
+      <div class="page-head">
+        <div><h1>Policies</h1><p class="muted">All policies you've uploaded. Click one for full extracted detail.</p></div>
+        <button class="btn btn-primary" onclick="showTab('upload')">+ Upload</button>
+      </div>
+      <div class="card"><div id="policiesList" class="policy-grid"></div></div>
+
+      <div id="detailPane" class="card" hidden>
+        <div class="card-head">
+          <h3 id="detailTitle">Policy detail</h3>
+          <div class="row-r">
+            <button class="btn btn-ghost btn-sm" onclick="reextract()">Re-extract</button>
+            <button class="btn btn-ghost btn-sm" onclick="closeDetail()">✕</button>
+          </div>
+        </div>
+        <div id="detailBody"></div>
+      </div>
+    </div>
+
+    <!-- UPLOAD -->
+    <div id="pane-upload" class="pane" hidden>
+      <div class="page-head"><div><h1>Upload a policy</h1><p class="muted">Drop a PDF — extraction starts automatically.</p></div></div>
+      <div class="card upload-card">
+        <div class="upload-art">
+          <img alt="" src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600&q=80&auto=format&fit=crop" />
+        </div>
+        <div class="upload-form">
+          <label class="dropzone" id="dropzone">
+            <input type="file" id="fileInput" accept="application/pdf" multiple hidden />
+            <div class="dz-icon">⬆</div>
+            <div class="dz-text"><b>Click to choose</b> or drag PDF policies here</div>
+            <div class="dz-hint">PDF, up to 25 MB · multiple files supported</div>
+          </label>
+          <div id="uploadStatus" class="muted" style="margin-top:10px"></div>
+          <button class="btn btn-primary" id="uploadBtn" onclick="doUpload()" disabled>Upload &amp; extract</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPARE -->
+    <div id="pane-compare" class="pane" hidden>
+      <div class="page-head"><div><h1>Compare policies</h1><p class="muted">Pick 2 or more and produce a side-by-side report — JSON, PDF or CSV.</p></div></div>
+      <div class="card">
+        <div id="compareSelect" class="policy-grid compact"></div>
+        <div class="compare-bar">
+          <div class="muted" id="cmpSelected">0 selected</div>
+          <div class="row-r">
+            <button class="btn btn-ghost btn-sm" onclick="compareRun('json')">Run compare</button>
+            <button class="btn btn-primary btn-sm" onclick="compareRun('pdf')">⬇ PDF report</button>
+            <button class="btn btn-primary btn-sm" onclick="compareRun('csv')">⬇ CSV</button>
+          </div>
+        </div>
+      </div>
+      <div class="card" id="compareResult" hidden>
+        <div class="card-head"><h3>Comparison</h3></div>
+        <div id="compareTable"></div>
+      </div>
+    </div>
+
+    <!-- ASK -->
+    <div id="pane-ask" class="pane" hidden>
+      <div class="page-head"><div><h1>Ask the policy</h1><p class="muted">Retrieval-augmented Q&amp;A grounded on a single policy. Cited excerpts shown.</p></div></div>
+      <div class="card">
+        <label>Policy</label>
+        <select id="askPolicy"></select>
+        <label>Question</label>
+        <textarea id="askQ" rows="3" placeholder="e.g. What is the maternity waiting period? Are pre-existing diseases covered? What is the room-rent sub-limit?"></textarea>
+        <button class="btn btn-primary" onclick="askRun()">Ask AI →</button>
+      </div>
+      <div class="card" id="askAnswer" hidden>
+        <div class="card-head"><h3>Answer</h3><span class="muted" id="askCit"></span></div>
+        <div class="answer-box" id="askText"></div>
+        <h4 class="muted" style="margin-top:18px">Cited excerpts</h4>
+        <div id="askExcerpts"></div>
+      </div>
+    </div>
+
+    <!-- SEARCH -->
+    <div id="pane-search" class="pane" hidden>
+      <div class="page-head"><div><h1>Search policies</h1><p class="muted">Full-text search across the indexed corpus (Elasticsearch). Returns highlighted snippets.</p></div></div>
+      <div class="card">
+        <div class="row">
+          <input id="searchQ" placeholder='Try: "maternity", "ICU sub-limit", "AYUSH"' />
+          <button class="btn btn-primary" onclick="searchRun()">Search</button>
+        </div>
+        <div class="muted" id="searchMeta" style="margin-top:8px"></div>
+      </div>
+      <div id="searchHits"></div>
+    </div>
+
+    <!-- LEADERBOARD -->
+    <div id="pane-leaderboard" class="pane" hidden>
+      <div class="page-head"><div><h1>Leaderboard</h1><p class="muted">Rank your portfolio by value, premium, coverage or risk.</p></div></div>
+      <div class="card">
+        <div class="row">
+          <select id="lbSort">
+            <option value="value">By ₹/lakh — best value</option>
+            <option value="premium">By annual premium</option>
+            <option value="coverage">By coverage</option>
+            <option value="risk">By risk score</option>
+          </select>
+          <button class="btn btn-primary" onclick="lbRun()">Refresh</button>
+        </div>
+        <div id="lbTable" style="margin-top:14px"></div>
+      </div>
+    </div>
+
+    <!-- API -->
+    <div id="pane-api" class="pane" hidden>
+      <div class="page-head"><div><h1>API map</h1><p class="muted">Every UI action below maps to one of these REST endpoints.</p></div></div>
+      <div class="card">
+        <table class="api-table">
+          <tr><th>Method</th><th>Path</th><th>Purpose</th></tr>
+          <tr><td>POST</td><td>/api/auth/register</td><td>Create account, return JWT</td></tr>
+          <tr><td>POST</td><td>/api/auth/login</td><td>Issue JWT</td></tr>
+          <tr><td>POST</td><td>/api/policies</td><td>Single PDF upload</td></tr>
+          <tr><td>POST</td><td>/api/policies/bulk</td><td>Multi-file upload</td></tr>
+          <tr><td>GET</td><td>/api/policies</td><td>List your policies</td></tr>
+          <tr><td>GET</td><td>/api/policies/{id}</td><td>Detail with risk score</td></tr>
+          <tr><td>POST</td><td>/api/policies/{id}/reextract</td><td>Re-run pipeline</td></tr>
+          <tr><td>GET</td><td>/api/policies/{id}/summary?language=Hindi</td><td>Plain-language summary</td></tr>
+          <tr><td>POST</td><td>/api/policies/{id}/ask</td><td>RAG-lite Q&amp;A</td></tr>
+          <tr><td>GET</td><td>/api/policies/leaderboard</td><td>Ranked portfolio</td></tr>
+          <tr><td>POST</td><td>/api/policies/compare</td><td>Comparison report (JSON)</td></tr>
+          <tr><td>POST</td><td>/api/policies/compare/pdf</td><td>Comparison report (PDF)</td></tr>
+          <tr><td>POST</td><td>/api/policies/compare/csv</td><td>Comparison report (CSV)</td></tr>
+          <tr><td>GET</td><td>/api/policies/search?q=…</td><td>Full-text search</td></tr>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</section>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

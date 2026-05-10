@@ -1,0 +1,26 @@
+Policy Schedule
+Insurer: Star Health Insurance
+Product Name: Comprehensive Family Floater
+Policy Type: Health
+
+Coverage
+Sum insured: Rs. 10 lakhs for hospitalisation expenses, including pre and post hospitalisation.
+
+Exclusions
+1. Pre-existing diseases for the first 36 months.
+2. Cosmetic surgery.
+3. Self-inflicted injuries and suicide.
+4. War, nuclear, hazardous activities.
+5. Maternity expenses for the first 24 months.
+
+Premium
+Annual premium: Rs. 12,500 per year for the base plan.
+
+Claim Settlement Ratio
+The claim settlement ratio for the previous financial year was 95.7%.
+
+Waiting Period
+Initial waiting period of 30 days for all illnesses except accidents.
+
+Sub-limits
+Room rent capped at Rs. 5000 per day. ICU charges capped at Rs. 10000 per day.
